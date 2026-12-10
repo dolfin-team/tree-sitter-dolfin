@@ -1,0 +1,144 @@
+==================
+Declarations, facts and rules
+==================
+
+concept UnsafeAssignment: # c
+  sub appointments.Appointment
+  has name@en: string
+property p: A -> xsd:int
+fact tom a Person
+  label "Tom"@en
+  born date(2020-01-01)
+?x [<= 2.0] <http://a/b>
+prefix <http://x/> as st
+rule r1:
+  match:
+    ?a vaccinations ?s
+
+---
+
+(source_file
+  (line
+    (keyword)
+    (identifier
+      (name))
+    (punctuation)
+    (comment)
+    (body
+      (line
+        (keyword)
+        (identifier
+          (name)
+          (name)))
+      (line
+        (keyword)
+        (identifier
+          (name)
+          (lang_tag))
+        (punctuation)
+        (type))))
+  (line
+    (keyword)
+    (identifier
+      (name))
+    (punctuation)
+    (identifier
+      (name))
+    (operator)
+    (identifier
+      (prefixed_name)))
+  (line
+    (keyword)
+    (identifier
+      (name))
+    (keyword)
+    (identifier
+      (name))
+    (body
+      (line
+        (identifier
+          (name))
+        (string
+          (lang_tag)))
+      (line
+        (identifier
+          (name))
+        (temporal))))
+  (line
+    (variable)
+    (punctuation)
+    (operator)
+    (number)
+    (punctuation)
+    (iri))
+  (line
+    (keyword)
+    (iri)
+    (keyword)
+    (identifier
+      (name)))
+  (line
+    (keyword)
+    (identifier
+      (name))
+    (punctuation)
+    (body
+      (line
+        (keyword)
+        (punctuation)
+        (body
+          (line
+            (variable)
+            (identifier
+              (name))
+            (variable)))))))
+
+==================
+Blocks: stray comments, multi-level dedent, no final newline
+==================
+
+rule r:
+  match:
+# odd comment
+    ?a b ?c
+        # deeper comment
+
+
+    ?c d ?e
+concept X
+  sub Y
+
+---
+
+(source_file
+  (line
+    (keyword)
+    (identifier
+      (name))
+    (punctuation)
+    (body
+      (line
+        (keyword)
+        (punctuation)
+        (comment)
+        (body
+          (line
+            (variable)
+            (identifier
+              (name))
+            (variable))
+          (comment)
+          (line
+            (variable)
+            (identifier
+              (name))
+            (variable))))))
+  (line
+    (keyword)
+    (identifier
+      (name))
+    (body
+      (line
+        (keyword)
+        (identifier
+          (name))))))

@@ -1,0 +1,17 @@
+{
+  "grammars": [
+    {
+      "name": "dolfin",
+      "camelcase": "Dolfin",
+      "scope": "source.dolfin",
+      "path": ".",
+      "file-types": ["dlf"],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Dolfin grammar for tree-sitter (highlighting only)"
+  }
+}
