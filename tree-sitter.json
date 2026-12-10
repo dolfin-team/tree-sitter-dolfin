@@ -5,13 +5,23 @@
       "camelcase": "Dolfin",
       "scope": "source.dolfin",
       "path": ".",
-      "file-types": ["dlf"],
+      "file-types": [
+        "dlf"
+      ],
       "highlights": "queries/highlights.scm"
     }
   ],
   "metadata": {
     "version": "0.1.0",
     "license": "MIT",
-    "description": "Dolfin grammar for tree-sitter (highlighting only)"
+    "description": "Dolfin grammar for tree-sitter: highlighting, indents, folds, text objects",
+    "authors": [
+      {
+        "name": "dolfin-team"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/dolfin-team/tree-sitter-dolfin"
+    }
   }
 }

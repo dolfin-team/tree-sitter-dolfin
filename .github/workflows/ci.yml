@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g tree-sitter-cli@0.26.6
+      - name: src/ matches grammar.js
+        run: tree-sitter generate --abi 14 && git diff --exit-code src/
+      - run: tree-sitter test
+      - name: queries/neovim matches queries/
+        run: node scripts/gen-queries.js --check
